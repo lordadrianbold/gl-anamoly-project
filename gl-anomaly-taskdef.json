@@ -1,0 +1,34 @@
+{
+  "family": "gl-anomaly-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "4096",
+  "taskRoleArn": "arn:aws:iam::816069143878:role/ts-forecast-task-role",
+  "executionRoleArn": "arn:aws:iam::816069143878:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "gl-anomaly-container",
+      "image": "816069143878.dkr.ecr.us-east-1.amazonaws.com/gl-anomaly-project:latest",
+      "essential": true,
+      "environment": [
+        {
+          "name": "S3_BUCKET",
+          "value": "ts-forecast-project-816069143878"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/gl-anomaly-task",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "ecs",
+          "awslogs-create-group": "true"
+        }
+      }
+    }
+  ]
+}
+
+
+

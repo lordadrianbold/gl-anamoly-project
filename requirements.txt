@@ -1,0 +1,16 @@
+# Week 1 - synthetic data generation
+pandas
+numpy
+
+# Week 2 - exploratory analysis
+matplotlib
+seaborn
+
+# Week 3 - baseline anomaly detection
+scikit-learn
+
+# Week 4 - autoencoder
+torch
+
+# Optional S3 uploads - only used if S3_BUCKET env var is set
+boto3
