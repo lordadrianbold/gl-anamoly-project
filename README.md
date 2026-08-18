@@ -199,6 +199,18 @@ the other two portfolio projects — only a new ECR repository is needed.
    ran; this is a directly learned lesson from this portfolio's own
    deployment history.
 
+6. **Before rebuilding, double-check your local files actually match
+   what you think they contain** — verified live on this exact project:
+   the first deployment attempt showed a clean exit code and logs that
+   *looked* complete, but the S3 upload path in the logs revealed the
+   deployed image was running stale, pre-fix versions of five source
+   files (confirmed with `findstr /s "upload_file" src\*.py`, which
+   showed only 1 of the expected 5 files actually contained upload
+   calls) — a zip-extraction issue, not a code defect. **The real
+   verification that finally caught it was reading the actual S3 upload
+   path in the logs character-by-character against what the fix should
+   have produced**, not just checking that the pipeline completed.
+
 ## Notes
 
 Full week-by-week reasoning, every verified finding, and the complete
@@ -207,15 +219,20 @@ mechanistic explanation for why each model wins where it wins, is in
 
 ## Project status
 
-All six weeks complete: a statistically-verified synthetic dataset, a
-fully-explained Benford's Law finding, two structurally different
-unsupervised models compared with a hypothesis tested and refuted (not
-just confirmed), a precise mechanistic explanation of each model's
-strengths, an honest ensemble analysis, transparent explanations with a
-documented and investigated anomaly in the interpretability output
-itself, a cost-justified investigation worklist, and every S3 upload
-verified to actually work — including fixing a known bug (S3 prefix
-namespacing) that was left open in this portfolio's other two projects.
+All six weeks complete and **verified live on AWS via a real S3
+listing, not just a clean exit code**: a statistically-verified
+synthetic dataset, a fully-explained Benford's Law finding, two
+structurally different unsupervised models compared with a hypothesis
+tested and refuted (not just confirmed), a precise mechanistic
+explanation of each model's strengths, an honest ensemble analysis,
+transparent explanations with a documented and investigated anomaly in
+the interpretability output itself, a cost-justified investigation
+worklist, and every one of the 10 expected S3 outputs confirmed present
+and correctly namespaced under `gl-anomaly-project/` in the shared
+bucket — including catching and fixing a stale-local-files deployment
+issue along the way, verified by comparing the actual S3 path in the
+CloudWatch logs against what the fix should have produced, not by
+assuming success from a clean exit code.
 
 
 
